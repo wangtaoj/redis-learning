@@ -46,6 +46,13 @@
       <artifactId>commons-pool2</artifactId>
     </dependency>
 
+    <!-- epoll只有linux支持, windows和macos无, 启动时会忽略 -->
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-transport-native-epoll</artifactId>
+      <classifier>linux-x86_64</classifier>
+    </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-json</artifactId>

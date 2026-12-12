@@ -24,4 +24,14 @@
     <module>redis-spring-cache</module>
   </modules>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.lettuce</groupId>
+        <artifactId>lettuce-core</artifactId>
+        <version>6.3.2.RELEASE</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
 </project>
