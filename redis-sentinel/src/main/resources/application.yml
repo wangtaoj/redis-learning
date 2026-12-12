@@ -6,9 +6,9 @@ spring:
     database: 0
     # Redis 数据节点的密码
     password: 123456
-    # lettuce默认是10秒
+    # 建立tcp连接的超时时间, lettuce默认是10秒
     connect-timeout: 3s
-    # lettuce默认是1分钟, 需要注意
+    # 同步模式的命令超时时间, lettuce默认是1分钟, 需要注意
     timeout: 5s
 
     sentinel:
@@ -25,13 +25,16 @@ spring:
     lettuce:
       shutdown-timeout: 200ms
       # 需要读从节点时再打开；打开后会启用 Lettuce 的 MasterReplica 拓扑刷新
+      # Spring Boot 3.5.x才支持通过application.yml进行配置
       # read-from: REPLICA_PREFERRED
       pool:
         enabled: true
         max-active: 20
         max-idle: 10
         min-idle: 5
+        # 获取连接的最大等待时间
         max-wait: 3000
+        # 空闲对象回收线程的运行间隔, 不设置min-idle参数无效
         time-between-eviction-runs: 30s
 
 logging:
