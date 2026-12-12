@@ -24,9 +24,9 @@ spring:
 
     lettuce:
       shutdown-timeout: 200ms
-      # 需要读从节点时再打开；打开后会启用 Lettuce 的 MasterReplica 拓扑刷新
+      # 读操作也从主节点读取, 可设置读从节点, 打开后会启用 Lettuce 的 MasterReplica 拓扑刷新
       # Spring Boot 3.5.x才支持通过application.yml进行配置
-      # read-from: REPLICA_PREFERRED
+      # read-from: UPSTREAM
       pool:
         enabled: true
         max-active: 20
@@ -39,7 +39,6 @@ spring:
 
 logging:
   level:
-    io.lettuce.core: DEBUG
-    org.springframework.data.redis: DEBUG
+    com.wangtao.redis.sentinel: debug
 
 

@@ -2,8 +2,10 @@ package com.wangtao.redis.common;
 
 import com.wangtao.redis.common.util.RedisSerializerUtils;
 import io.lettuce.core.ClientOptions;
+import io.lettuce.core.ReadFrom;
 import io.lettuce.core.SocketOptions;
 import org.springframework.boot.autoconfigure.data.redis.LettuceClientConfigurationBuilderCustomizer;
+import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -32,8 +34,12 @@ public class RedisConfig {
     }
 
     @Bean
-    public LettuceClientConfigurationBuilderCustomizer lettuceClusterCustomizer() {
+    public LettuceClientConfigurationBuilderCustomizer lettuceClusterCustomizer(RedisProperties redisProperties) {
         return builder -> {
+            if (redisProperties.getSentinel() != null) {
+                // 启用 Lettuce 的 MasterReplica 拓扑刷新和哨兵事件监听
+                builder.readFrom(ReadFrom.UPSTREAM);
+            }
             // 取 Spring Boot已经生成的 ClientOptions（集群下实际是 ClusterClientOptions）
             ClientOptions current = builder.build().getClientOptions().orElse(null);
             if (current == null) {
